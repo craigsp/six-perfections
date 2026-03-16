@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>NKT — The Six Perfections</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#07060a;
+  --surface:#100e18;
+  --border-soft:#1e1b30;
+  --gold:#c8a030;
+  --gold-light:#e8c860;
+  --gold-dim:#7a5e18;
+  --text:#f0e8d0;
+  --text-dim:#b0a070;
+  --text-faint:#6a5e40;
+  --green:#3a8055;
+  --green-soft:rgba(58,128,85,0.12);
+  --red-soft:rgba(160,40,40,0.10);
+  --rob:#4488cc;
+  --rob-soft:rgba(68,136,204,0.10);
+  --rob-border:rgba(68,136,204,0.30);
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 4px 32px rgba(0,0,0,0.5);
+}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-bottom:60px;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(200,160,48,0.2);border-radius:2px;}
+
+.header{width:100%;max-width:680px;padding:32px 20px 0;text-align:center;}
+.series-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+.main-title{font-size:clamp(18px,4vw,26px);color:var(--gold-light);letter-spacing:.5px;margin-bottom:6px;font-weight:normal;}
+.subtitle{font-size:13px;color:var(--text-dim);font-style:italic;margin-bottom:6px;}
+.header-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:16px auto 0;}
+
+.nav{width:100%;max-width:680px;display:flex;gap:6px;padding:20px 20px 0;justify-content:center;flex-wrap:wrap;}
+.nav-btn{background:var(--surface);border:1px solid var(--border-soft);color:var(--text-dim);padding:10px 20px;border-radius:30px;cursor:pointer;font-size:13px;font-family:Georgia,serif;transition:all .2s;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:6px;}
+.nav-btn:hover{border-color:var(--gold-dim);color:var(--text-dim);}
+.nav-btn.active{background:linear-gradient(135deg,rgba(200,160,48,0.18),rgba(200,160,48,0.08));border-color:var(--gold);color:var(--gold-light);box-shadow:0 0 20px rgba(200,160,48,0.12);}
+
+.main{width:100%;max-width:680px;padding:20px 20px 0;}
+
+.perf-tabs{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.perf-tab{background:var(--surface);border:1px solid var(--border-soft);color:var(--text-dim);padding:6px 8px;border-radius:10px;cursor:pointer;font-size:10px;font-family:Georgia,serif;min-width:46px;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.4;min-height:56px;justify-content:center;}
+.perf-tab:hover{border-color:var(--gold-dim);color:var(--text-dim);}
+.perf-tab.active{background:linear-gradient(135deg,rgba(200,160,48,0.18),rgba(200,160,48,0.06));border-color:var(--gold);color:var(--gold-light);box-shadow:0 0 16px rgba(200,160,48,0.15);}
+.perf-tab-emoji{font-size:20px;line-height:1;}
+
+.card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.card-header{padding:28px 24px 22px;text-align:center;border-bottom:1px solid var(--border-soft);background:linear-gradient(180deg,rgba(200,160,48,0.04) 0%,transparent 100%);}
+.card-emoji{font-size:52px;line-height:1;margin-bottom:12px;}
+.card-name{font-size:24px;color:var(--gold-light);letter-spacing:.5px;margin-bottom:4px;font-weight:normal;}
+.card-sanskrit{font-size:13px;color:var(--text-dim);font-style:italic;margin-bottom:6px;}
+.card-tagline{font-size:14px;color:var(--text-dim);font-style:italic;line-height:1.6;}
+
+.tab-bar{display:flex;border-bottom:1px solid var(--border-soft);background:rgba(0,0,0,0.2);}
+.tab{flex:1;padding:13px 6px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text-dim);cursor:pointer;font-size:13px;font-family:Georgia,serif;transition:all .18s;text-align:center;min-height:44px;}
+.tab:hover{color:var(--text-dim);}
+.tab.active{color:var(--gold-light);border-bottom-color:var(--gold);}
+
+.panel-content{padding:24px;min-height:240px;}
+.def-text{font-size:15px;line-height:1.85;color:var(--text);margin-bottom:16px;}
+.def-text em{color:var(--gold-light);font-style:normal;}
+.def-text strong{color:var(--gold-light);font-weight:normal;}
+
+.section-head{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;margin-top:22px;}
+.section-head:first-child{margin-top:0;}
+
+/* Quote block — single continuous passage */
+.geshe-quote{background:rgba(200,160,48,0.05);border-left:3px solid var(--gold-dim);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:18px 0;}
+.geshe-quote p{font-size:14px;line-height:1.85;color:var(--text);font-style:italic;}
+.geshe-quote cite{display:block;margin-top:8px;font-size:12px;color:var(--gold-light);font-style:normal;letter-spacing:.3px;}
+
+/* Quote block — non-sequential lines from different paragraphs */
+.geshe-quote-multi{background:rgba(200,160,48,0.05);border-left:3px solid var(--gold-dim);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:18px 0;}
+.geshe-quote-multi .q-line{font-size:14px;line-height:1.85;color:var(--text);font-style:italic;display:block;margin-bottom:10px;}
+.geshe-quote-multi .q-separator{color:var(--gold-dim);font-size:13px;display:block;margin-bottom:10px;font-style:normal;letter-spacing:2px;}
+.geshe-quote-multi cite{display:block;margin-top:4px;font-size:12px;color:var(--gold-light);font-style:normal;letter-spacing:.3px;}
+
+/* Separate-source quote pair */
+.quote-pair{margin:18px 0;}
+.quote-pair .q-source-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:4px;}
+.quote-pair .q-block{background:rgba(200,160,48,0.05);border-left:3px solid var(--gold-dim);padding:12px 16px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:10px;}
+.quote-pair .q-block p{font-size:14px;line-height:1.85;color:var(--text);font-style:italic;}
+.quote-pair .q-block cite{display:block;margin-top:6px;font-size:12px;color:var(--gold-light);font-style:normal;}
+
+.types-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.types-list li{font-size:14px;line-height:1.75;color:var(--text);padding:10px 14px 10px 28px;position:relative;background:rgba(255,255,255,0.02);border-radius:var(--radius-sm);border:1px solid var(--border-soft);}
+.types-list li::before{content:"◆";position:absolute;left:10px;top:12px;color:var(--gold-dim);font-size:8px;}
+.types-list li strong{color:var(--gold-light);font-weight:normal;}
+
+.antidote-block{background:var(--green-soft);border:1px solid rgba(58,128,85,0.25);border-radius:var(--radius-sm);padding:16px 18px;margin-top:16px;}
+
+.source-citation{margin-top:24px;padding:14px 16px;background:rgba(255,255,255,0.02);border:1px solid var(--border-soft);border-radius:var(--radius-sm);}
+.source-citation-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+.source-citation-text{font-size:13px;color:var(--text);font-style:normal;line-height:1.7;}
+.source-citation-text em{font-style:italic;color:var(--text);}
+.source-book-tag{display:inline-block;background:rgba(200,160,48,0.08);border:1px solid rgba(200,160,48,0.2);color:var(--gold-light);font-size:11px;padding:2px 8px;border-radius:4px;margin:4px 3px 0 0;font-style:normal;}
+
+.rob-flag{margin-top:16px;padding:12px 16px;background:var(--rob-soft);border:1px solid var(--rob-border);border-radius:var(--radius-sm);}
+.rob-flag-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--rob);margin-bottom:6px;}
+.rob-flag-text{font-size:13px;color:var(--text-dim);line-height:1.7;}
+
+.memory-intro{font-size:14px;color:var(--text-dim);line-height:1.8;margin-bottom:22px;padding:18px 20px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);text-align:center;}
+.mnemonic-sentence{font-size:20px;color:var(--gold-light);font-style:italic;margin:14px 0 6px;line-height:1.4;}
+.mnemonic-note{font-size:13px;color:var(--text-dim);}
+.memory-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.memory-grid{display:flex;flex-direction:column;gap:10px;}
+.memory-row{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);transition:border-color .2s;}
+.memory-row:hover{border-color:var(--gold-dim);}
+.mem-letter{font-size:28px;font-weight:bold;color:var(--gold);width:32px;text-align:center;flex-shrink:0;margin-top:2px;}
+.mem-body{flex:1;}
+.mem-line1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:5px;}
+.mem-word{font-size:16px;font-weight:bold;color:var(--gold);}
+.mem-arrow{color:var(--text-faint);font-size:14px;}
+.mem-name{font-size:15px;color:var(--gold-light);}
+.mem-sanskrit{font-size:13px;color:var(--text-dim);font-style:italic;}
+.mem-desc{font-size:14px;color:var(--text-dim);font-style:italic;line-height:1.65;}
+.mem-tagline{font-size:14px;color:var(--text);margin-top:6px;font-style:italic;}
+.mem-emoji-wrap{font-size:28px;flex-shrink:0;margin-top:2px;}
+
+.quiz-meta{display:flex;justify-content:space-between;margin-bottom:12px;align-items:center;}
+.quiz-q-num{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);}
+.quiz-score-display{font-size:13px;color:var(--text-dim);}
+.quiz-score-display span{color:var(--gold-light);}
+.quiz-prompt{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:24px;margin-bottom:18px;}
+.quiz-q-text{font-size:15px;line-height:1.85;color:var(--text);}
+.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.quiz-choice{background:var(--surface);border:1px solid var(--border-soft);border-radius:10px;padding:14px 18px;cursor:pointer;font-size:14px;color:var(--text-dim);font-family:Georgia,serif;text-align:left;transition:all .18s;display:flex;align-items:center;gap:12px;min-height:54px;}
+.quiz-choice:hover:not(:disabled){border-color:var(--gold-dim);color:var(--text);background:rgba(200,160,48,0.05);}
+.quiz-choice.correct{border-color:var(--green);background:var(--green-soft);color:var(--text);}
+.quiz-choice.wrong{border-color:#902020;background:var(--red-soft);color:var(--text-dim);}
+.quiz-choice:disabled{cursor:default;}
+.quiz-feedback{margin-top:14px;padding:14px 18px;border-radius:var(--radius-sm);font-size:14px;line-height:1.75;}
+.quiz-feedback.correct{background:var(--green-soft);border:1px solid rgba(58,128,85,0.3);color:var(--text);}
+.quiz-feedback.wrong{background:var(--red-soft);border:1px solid rgba(144,32,32,0.3);color:var(--text-dim);}
+.quiz-next-btn{margin-top:14px;background:rgba(200,160,48,0.1);border:1px solid var(--gold-dim);color:var(--gold-light);padding:13px 24px;border-radius:8px;cursor:pointer;font-size:14px;font-family:Georgia,serif;width:100%;min-height:48px;transition:all .18s;}
+.quiz-next-btn:hover{background:rgba(200,160,48,0.18);border-color:var(--gold);}
+.quiz-score{text-align:center;padding:36px 20px;}
+.score-medal{font-size:56px;margin-bottom:12px;}
+.score-fraction{font-size:36px;color:var(--gold-light);margin-bottom:4px;}
+.score-pct{font-size:14px;color:var(--text-dim);margin-bottom:24px;}
+.score-msg{font-size:14px;line-height:1.8;color:var(--text);font-style:italic;margin-bottom:24px;padding:18px 20px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border-soft);}
+.restart-btn{background:rgba(200,160,48,0.1);border:1px solid var(--gold-dim);color:var(--gold-light);padding:13px 32px;border-radius:8px;cursor:pointer;font-size:14px;font-family:Georgia,serif;min-height:48px;transition:all .18s;}
+.restart-btn:hover{background:rgba(200,160,48,0.18);}
+
+.sources-intro{font-size:14px;line-height:1.8;color:var(--text-dim);margin-bottom:20px;padding:18px 20px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);}
+.source-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:20px;margin-bottom:12px;transition:border-color .2s;}
+.source-card:hover{border-color:var(--gold-dim);}
+.source-book{font-size:16px;color:var(--gold-light);margin-bottom:5px;font-weight:normal;}
+.source-role{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+.source-desc{font-size:14px;line-height:1.75;color:var(--text-dim);}
+.source-perfections{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.source-perf-tag{font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(200,160,48,0.08);border:1px solid rgba(200,160,48,0.18);color:var(--text-dim);}
+
+/* Footnote citation system */
+.footnotes{margin-top:20px;padding:14px 16px;background:rgba(0,0,0,0.2);border:1px solid var(--border-soft);border-radius:var(--radius-sm);}
+.footnotes-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.footnote-item{font-size:12px;line-height:1.75;color:var(--text-dim);margin-bottom:5px;display:flex;gap:8px;}
+.fn-num{color:var(--gold-light);flex-shrink:0;min-width:18px;}
+.fn-check{color:#4a9060;flex-shrink:0;}
+.fn-loc{color:var(--text-dim);flex-shrink:0;}
+.fn-tbv{color:var(--rob);flex-shrink:0;}
+.fn-draft{font-size:12px;color:var(--text-dim);margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft);font-style:italic;}
+
+/* ── ACCESSIBILITY RULE: no text below --text-dim on any panel ── */
+.panel-content, .footnotes, .memory-intro, .memory-row,
+.quiz-prompt, .quiz-choice, .quiz-feedback, .source-card,
+.sources-intro, .geshe-quote, .geshe-quote-multi, .quote-pair,
+.rob-flag, .source-citation, .antidote-block {
+  color: var(--text);
+}
+.panel-content *, .footnotes *, .memory-intro *,
+.memory-row *, .quiz-prompt *, .source-card *,
+.sources-intro *, .geshe-quote *, .rob-flag *,
+.source-citation * {
+  min-opacity: 1;
+}
+/* Explicit minimum for any remaining dim text */
+.text-floor { color: var(--text-dim) !important; }
+sup.fn{font-size:10px;color:var(--gold-light);cursor:default;margin-left:1px;}
+
+@media(max-width:520px){
+  .card-header{padding:20px 16px 16px;}.panel-content{padding:18px 16px;}
+  .memory-row{padding:12px 12px;}.perf-tab{min-width:42px;font-size:9px;padding:5px 6px;}
+  .perf-tab-emoji{font-size:18px;}.tab{font-size:12px;padding:12px 4px;}
+  .quiz-prompt{padding:18px 16px;}.main-title{font-size:20px;}
+  .quiz-choices{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+
+
+<div class="header">
+  <div class="series-label">The New Kadampa Tradition · Tools For Memorization</div>
+  <div class="main-title">The Six Perfections</div>
+  <div class="subtitle">Based on the teachings of Venerable Geshe Kelsang Gyatso Rinpoche</div>
+  <div class="header-divider"></div>
+</div>
+
+<div class="nav" id="nav"></div>
+<div class="main" id="main"></div>
+
+<script>
+var PERFECTIONS = [
+
+// ── GIVING ──────────────────────────────────────────────────────────
+{
+  id:'giving', name:'Giving', sanskrit:'Dāna (Jinpa)',
+  emoji:'🤲', tagline:'A virtuous intention to give — the best insurance against future poverty',
+  mnemonicLetter:'G', mnemonicWord:'Generous',
+  mnemonicDesc:'Open hands loosening miserliness — creating causes for future abundance',
+
+  definition:'The definition of the perfection of giving is <em>a virtuous mental intention to give, or a bodily or verbal action of giving that is motivated by a virtuous state of mind.</em><sup class="fn">[1]</sup> Giving practised with bodhichitta motivation is a perfection of giving. Any action of giving not motivated by bodhichitta is not the perfection of giving.\n\nShantideva teaches in the <em>Guide to the Bodhisattva\'s Way of Life</em> that the completion of this perfection is not measured by eliminating poverty from the world — since hungry beings still exist, how could the Buddhas of the past have completed it? Rather: <em>"The completion of the perfection of giving is said to be the thought wishing to give everything to all living beings, together with the merit that results from that giving; therefore, it depends only on mind."</em><sup class="fn">[2]</sup>',
+
+  teaching:'There are three types of giving.<sup class="fn">[1]</sup> <strong>Giving material things:</strong> The amount of merit we accumulate depends on both the recipient and our motivation. The most meritorious recipients are holy beings, those who have shown us great kindness such as our parents, and those in great need. It is more meritorious to put a few crumbs on a bird table with pure compassion than to give a diamond with pride.<sup class="fn">[3]</sup>\n\nIn the <em>Condensed Perfection of Wisdom Sutra</em>, Buddha teaches: "Misers are reborn in the land of hungry spirits; and when reborn as human beings they experience poverty."<sup class="fn">[4]</sup> Miserliness is a tight, uncomfortable mind that leads to isolation. The <em>Bodhisattva Vow</em> specifies that refusing to give material help or Dharma out of miserliness is a root Bodhisattva downfall.<sup class="fn">[5]</sup>\n\n<strong>Giving Dharma</strong> is the most precious gift — sharing even one word of Dharma helps others in this and all future lives. <strong>Giving fearlessness</strong> means protecting beings from fear and danger, and ultimately praying for others to be free from self-grasping ignorance, the root of all fear.',
+
+  gesheQuoteType: 'single',
+  gesheQuote:'"When we go on holiday we take care to carry enough money to see us through the whole holiday, but how much more important it is to ensure that we travel to future lives with enough virtue to provide us with all the resources we will need. Our practice of giving is the best insurance against future poverty."',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 539',
+
+  types:[
+    '<strong>Giving material things</strong> — possessions, wealth, and ultimately our body; give wisely when the time is right and the recipient will genuinely benefit <sup class="fn">[3]</sup>',
+    '<strong>Giving Dharma</strong> — teaching or sharing even one word of Dharma with good motivation; the most precious gift, helping others in this and all future lives <sup class="fn">[3]</sup>',
+    '<strong>Giving fearlessness</strong> — protecting beings from fear; ultimately praying for others to be free from self-grasping ignorance, the root of all fear <sup class="fn">[3]</sup>'
+  ],
+
+  practice:'We should mentally dedicate all our possessions to others, but physically give them away only when most suitable — when it does not hinder our practice and when the recipient will genuinely benefit.<sup class="fn">[3]</sup>\n\nGeshe-la teaches a useful reflection: charitable organizations do not immediately give away everything donated to them, but hold it in reserve for when most needed — and they do not consider it their own. If we view all our possessions in the same way, we are practising giving all the time. Whenever miserliness arises, that is the moment to apply this reflection.',
+  practice_source:'Joyful Path of Good Fortune, pp. 538–545 · The Bodhisattva Vow',
+
+  antidote:'The direct opponent of miserliness. Contemplate: all the wealth accumulated across beginningless lifetimes is gone — not one grain of rice remains available now. Possessions have no meaning in themselves; they gain meaning only when given away.<sup class="fn">[3]</sup>\n\nMeditate on the benefits of giving and the dangers of miserliness. Begin with small acts and gradually extend. The <em>Bodhisattva Vow</em> warns: refusing to give material help or Dharma out of miserliness is a root Bodhisattva downfall.<sup class="fn">[5]</sup>',
+  antidote_source:'Joyful Path of Good Fortune, pp. 539–541 · The Bodhisattva Vow',
+
+  teaching_sources:['Joyful Path of Good Fortune pp. 538–545','The Bodhisattva Vow','Guide to the Bodhisattva\'s Way of Life','How to Understand the Mind'],
+
+  footnotes:[
+    {num:1, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "The Perfection of Giving" — §4496 (epub location; print page TBV†)'},
+    {num:2, status:'tbv', text:'<em>Guide to the Bodhisattva\'s Way of Life</em>, ch. 5, vv. 9–10 — §1661 (epub location; print page TBV†)'},
+    {num:3, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 538–545 ✓'},
+    {num:4, status:'confirmed', text:'<em>Condensed Perfection of Wisdom Sutra</em>, cited in <em>Joyful Path</em> p. 539 ✓ and <em>How to Understand the Mind</em> §2241 (epub loc.)'},
+    {num:5, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "Not giving wealth or Dharma" — §1975 (epub location; print page TBV†)'},
+  ],
+
+  robFlag:'(1) Emoji 🤲 interpretive — no confirmed Geshe-la metaphor for Giving using hands. Please verify or suggest alternative. (2) Shantideva verse on completion of giving (§1661 in Guide epub) — please verify exact verse numbers in NKT edition. (3) All Bodhisattva Vow citations marked TBV — requires print edition page numbers.',
+
+  quizPrompt:'It has three types — of material things, of Dharma, and of fearlessness. The most precious of the three shares the path to liberation. Geshe-la calls its practice the best insurance against future poverty, and compares its opponent to a tight, uncomfortable mind that leads to rebirth as a hungry spirit. Buddha teaches this in the Condensed Perfection of Wisdom Sutra. Its root in the Bodhisattva vows concerns miserliness. Perfected when motivated by bodhichitta.'
+},
+
+// ── MORAL DISCIPLINE ────────────────────────────────────────────────
+{
+  id:'moral', name:'Moral Discipline', sanskrit:'Śīla (Tsultrim)',
+  emoji:'🪷', tagline:'A virtuous determination to abandon any fault',
+  mnemonicLetter:'M', mnemonicWord:'Monks',
+  mnemonicDesc:'The lotus grows unstained from mud — pure conduct sustained by genuine determination',
+
+  definition:'The definition of the perfection of moral discipline is <em>a virtuous mental determination to abandon any fault, or a bodily or verbal action motivated by such a determination.</em><sup class="fn">[1]</sup> Mere unintentional avoidance of negative actions is not moral discipline — even babies can do this. The determination to refrain is the very essence of moral discipline.<sup class="fn">[2]</sup>\n\nShantideva states: <em>"The completion of the perfection of moral discipline is said to be attaining a mind that has abandoned non-virtue."</em><sup class="fn">[3]</sup> It cannot be measured by how well-behaved the world around us is, since unruly beings are as extensive as space — it depends entirely on subduing one\'s own mind.',
+
+  teaching:'For a Bodhisattva, the main object to be abandoned is the intention to work solely for one\'s own sake — self-cherishing. Bodhisattvas see clearly the dangers of self-cherishing and realize it is the principal obstacle to developing bodhichitta and attaining enlightenment.<sup class="fn">[4]</sup>\n\nIn the <em>Condensed Perfection of Wisdom Sutra</em>, Buddha teaches that the moral discipline of a Bodhisattva does not degenerate if he or she enjoys sense objects — but if a Bodhisattva develops concern for his own welfare alone, both moral discipline and bodhichitta degenerate.<sup class="fn">[4]</sup>\n\n<em>How to Solve Our Human Problems</em> confirms: "Moral discipline is like a great earth that supports and nurtures the crops of spiritual realizations. Without practising moral discipline, it is very difficult to make progress in spiritual trainings."<sup class="fn">[5]</sup>',
+
+  gesheQuoteType: 'multi',
+  gesheQuoteLines:[
+    '"...if a Bodhisattva develops concern for his own welfare, both his moral discipline and his bodhichitta degenerate."',
+    '"With the motivation of bodhichitta no action can be non-virtuous because bodhichitta eliminates self-cherishing, which is the root of all non-virtuous actions."'
+  ],
+  gesheQuoteNote:'Two non-sequential passages from the same page.',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 547',
+
+  types:[
+    '<strong>Moral discipline of restraint</strong> — abstaining from non-virtue; understand the dangers, make a promise, keep it. Even a short promise sincerely kept is genuine restraint <sup class="fn">[6]</sup>',
+    '<strong>Moral discipline of gathering virtuous Dharmas</strong> — sincerely engaging in the six perfections and the ten Dharma activities: writing, reading, memorizing, reciting, making offerings to, giving, explaining, listening to, contemplating, and meditating on Dharma <sup class="fn">[7]</sup>',
+    '<strong>Moral discipline of benefiting living beings</strong> — actively helping others in the eleven ways described by Arya Asanga <sup class="fn">[7]</sup>'
+  ],
+
+  practice:'Geshe-la teaches that we can take a vow by ourselves — recognizing the faults of a negative action, promising to refrain for whatever time we can, and keeping that promise. Begin with what is realistic; gradually extend. As our miserliness decreases we keep vows relating to giving more purely; as anger decreases, those relating to patience more purely. The perfections support each other.<sup class="fn">[6]</sup>\n\n<em>How to Transform Your Life</em> notes that both sense of shame and consideration for others are characterized by a determination to refrain from non-virtue — this determination is the very essence of moral discipline.<sup class="fn">[2]</sup>',
+  practice_source:'Joyful Path of Good Fortune, pp. 546–548 · The Bodhisattva Vow · How to Transform Your Life',
+
+  antidote:'The direct opponent of unethical conduct. Understand the danger of the action you wish to abandon, make a genuine promise to refrain, and keep it. The smallest kept promise is more powerful than a great broken vow.<sup class="fn">[6]</sup>\n\nThe practice of the ten Dharma activities (writing, reading, memorizing, reciting, offering to, giving, explaining, listening to, contemplating, and meditating on Dharma) is itself the moral discipline of gathering virtuous Dharmas.<sup class="fn">[7]</sup>',
+  antidote_source:'Joyful Path of Good Fortune, pp. 546–548 · The Bodhisattva Vow · How to Solve Our Human Problems',
+
+  teaching_sources:["Joyful Path of Good Fortune pp. 544–548",'The Bodhisattva Vow','How to Solve Our Human Problems','How to Transform Your Life','Guide to the Bodhisattva\'s Way of Life ch. 5'],
+
+  footnotes:[
+    {num:1, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "The Perfection of Moral Discipline" — §4761 (epub location; print page TBV†)'},
+    {num:2, status:'tbv', text:'<em>How to Transform Your Life</em>, "Determination is the very essence of moral discipline" — §2413 (epub location; print page TBV†)'},
+    {num:3, status:'tbv', text:'<em>Guide to the Bodhisattva\'s Way of Life</em>, ch. 5, v. 11 — §1669 (epub location; print page TBV†)'},
+    {num:4, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 547 ✓'},
+    {num:5, status:'tbv', text:'<em>How to Solve Our Human Problems</em>, "Moral discipline is like a great earth" — §924 (epub location; print page TBV†)'},
+    {num:6, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 546 ✓'},
+    {num:7, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 544–545 ✓'},
+  ],
+
+  robFlag:'(1) Emoji 🪷 interpretive — no confirmed Geshe-la metaphor using a lotus for this perfection. Please verify or suggest alternative. (2) Shantideva verse (§1669 Guide epub) "completing the perfection of moral discipline is said to be attaining a mind that has abandoned non-virtue" — please verify exact verse number in NKT edition. (3) All Bodhisattva Vow and How to Solve Our Human Problems citations marked TBV.',
+
+  quizPrompt:'Defined as a virtuous mental determination to abandon any fault — mere unintentional avoidance does not qualify. It has three types. For a Bodhisattva its core function is to abandon self-cherishing, which Geshe-la identifies as the root of all non-virtuous actions. Shantideva says its completion is attaining a mind that has abandoned non-virtue. Geshe-la compares it to a great earth supporting the crops of spiritual realizations. It includes ten Dharma activities: writing, reading, memorizing, reciting, and meditating on Dharma, among others.'
+},
+
+// ── PATIENCE ────────────────────────────────────────────────────────
+{
+  id:'patience', name:'Patience', sanskrit:'Kṣānti (Söpa)',
+  emoji:'🏔️', tagline:'Bears harm and suffering without disturbance — the direct opponent of anger',
+  mnemonicLetter:'P', mnemonicWord:'Patiently',
+  mnemonicDesc:'A mountain unmoved by storms — patience cannot be shaken by harm, criticism, or hardship',
+
+  definition:'The definition of the perfection of patience is <em>a virtuous mind that is able to bear harm, suffering, or profound Dharma.</em><sup class="fn">[1]</sup> Patience practised with bodhichitta motivation is a perfection of patience. With patience we can accept any pain inflicted upon us and easily endure our usual troubles. With patience nothing upsets our peace of mind.<sup class="fn">[2]</sup>\n\nChandrakirti said that practising patience results in a beautiful form in future lives and in becoming a holy being with high realizations.<sup class="fn">[2]</sup>',
+
+  teaching:'Patience is the direct opponent of anger — the most potent destroyer of virtue. <em>Meaningful to Behold</em> states: "There is no evil greater than anger. It is a force capable not only of negating the effects of whatever positive actions we have done in the past but also of preventing us from attaining goals we have set for ourself."<sup class="fn">[3]</sup>\n\nShantideva teaches that a single moment of anger towards a Bodhisattva can destroy merit accumulated throughout thousands of aeons of virtuous deeds.<sup class="fn">[4]</sup> Since anger is like a blazing fire quickly consuming virtuous potentials, as soon as its match is struck we must quickly extinguish it with patience.<sup class="fn">[2]</sup>\n\nThe <em>Bodhisattva Vow</em> specifies a secondary downfall: repaying abuse with abuse, beating with beating, criticism with criticism out of anger or impatience.<sup class="fn">[5]</sup>',
+
+  gesheQuoteType: 'single',
+  gesheQuote:'"Since anger is like a blazing fire that quickly consumes our virtuous potentials, as soon as the match of anger is struck we must quickly extinguish it with patience."',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 553',
+
+  types:[
+    '<strong>Patience of not retaliating</strong> — immediately applying methods to prevent anger when harm arises; repaying abuse with abuse is a secondary Bodhisattva downfall <sup class="fn">[5]</sup>',
+    '<strong>Patience of voluntarily enduring suffering</strong> — accepting hardships courageously, using them to strengthen renunciation and compassion; understanding hardship creates causes for enlightenment <sup class="fn">[6]</sup>',
+    '<strong>Patience of definitely thinking about Dharma</strong> — engaging in practice and study with a patient, joyful mind even when difficult; persisting through obstacles in Dharma study and meditation <sup class="fn">[6]</sup>'
+  ],
+
+  practice:'Geshe-la teaches: if someone were to stick a sharp needle into our flesh we would find it unbearable — but if the needle contained a vaccine we needed, our tolerance would increase considerably. In the same way, understanding that enduring hardship creates causes for enlightenment for all beings allows us to bear difficulties willingly.<sup class="fn">[2]</sup>\n\n<em>How to Solve Our Human Problems</em> describes the three types with gentle practical instruction: "These three types of patience do not come easily and may seem somewhat strange when we first read about them. However, once we understand them clearly and put them into practice sincerely and skilfully, they will bring great benefit."<sup class="fn">[7]</sup>\n\nEach morning, make a determination not to get angry that day. When misfortune comes, immediately calm the mind before anger develops.',
+  practice_source:'Joyful Path of Good Fortune, pp. 552–560 · Meaningful to Behold, p. 233+ · How to Solve Our Human Problems · The Bodhisattva Vow',
+
+  antidote:'The direct and supreme opponent of anger. When someone criticizes or harms us, contemplate: if someone hits us with a stick we do not get angry with the stick, because it is being wielded without freedom. In the same way, the person who harms us is being driven by their own delusions and has no real freedom in that moment — we should develop compassion rather than respond with anger.<sup class="fn">[2]</sup>\n\nShantideva notes in the <em>Guide</em>: it is not possible to subdue all unruly beings as extensive as space — but simply destroying the mind of anger is the same as overcoming all obstacles.<sup class="fn">[8]</sup> Ultimately a direct realization of emptiness eradicates anger permanently from the mental continuum.',
+  antidote_source:'Joyful Path of Good Fortune, pp. 552–560 · How to Solve Our Human Problems · Meaningful to Behold, p. 233 · Guide to the Bodhisattva\'s Way of Life ch. 6',
+
+  teaching_sources:["Joyful Path of Good Fortune pp. 551–560","Meaningful to Behold pp. 233–260",'The Bodhisattva Vow','How to Solve Our Human Problems','Guide to the Bodhisattva\'s Way of Life ch. 6'],
+
+  footnotes:[
+    {num:1, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "The Perfection of Patience" — §5210 (epub location; print page TBV†). Note: this definition adds "or profound Dharma" not present in <em>Joyful Path</em> — Rob please verify'},
+    {num:2, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 551–560 ✓'},
+    {num:3, status:'confirmed', text:'<em>Meaningful to Behold</em>, p. 236 ✓'},
+    {num:4, status:'confirmed', text:'<em>Meaningful to Behold</em>, p. 235 ✓ (citing Shantideva, <em>Guide</em> ch. 6, v. 1)'},
+    {num:5, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "Retaliating to harm or abuse" (secondary downfall #17) — §1400 (epub location; print page TBV†)'},
+    {num:6, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 557–560 ✓'},
+    {num:7, status:'tbv', text:'<em>How to Solve Our Human Problems</em>, "Three types of patience" — §2365 (epub location; print page TBV†)'},
+    {num:8, status:'tbv', text:'<em>Guide to the Bodhisattva\'s Way of Life</em>, ch. 5, v. 12 — §1672 (epub location; print page TBV†)'},
+  ],
+
+  robFlag:'(1) The Bodhisattva Vow definition (§5210) adds "or profound Dharma" to the patience definition — this phrase is absent from Joyful Path p. 551. Please confirm whether this is a genuine variation between texts or an editorial difference. (2) Emoji 🏔️ interpretive — Geshe-la\'s confirmed metaphor for anger is fire (Joyful Path p. 553). Please suggest emoji for patience itself. (3) Shantideva verse on unruly beings (§1672 Guide epub) — please verify exact chapter and verse in NKT edition.',
+
+  quizPrompt:'The direct opponent of the delusion Geshe-la compares to a blazing fire consuming virtuous potentials. Meaningful to Behold states: "There is no evil greater than anger." Chandrakirti says practising it results in a beautiful form and becoming a holy being. It has three types. Shantideva teaches that all unruly beings cannot be subdued — but simply destroying the mind of anger overcomes all obstacles. Repaying abuse with abuse is a secondary Bodhisattva downfall.'
+},
+
+// ── EFFORT ──────────────────────────────────────────────────────────
+{
+  id:'effort', name:'Effort', sanskrit:'Vīrya (Tsöndru)',
+  emoji:'⚡', tagline:'A mind that delights in virtue — supreme amongst virtuous qualities',
+  mnemonicLetter:'E', mnemonicWord:'Exert',
+  mnemonicDesc:'Water in a wide river — gentle, constant, flowing day and night, carving through everything',
+
+  definition:'The definition of the perfection of effort is <em>a mind that delights in virtue.</em><sup class="fn">[1]</sup> Applying oneself energetically to non-virtuous or neutral actions is not effort. It is not something to be practised separately — it should accompany all virtuous endeavours.<sup class="fn">[1]</sup>\n\nIn <em>Ornament for Mahayana Sutras</em>, Maitreya declares effort supreme amongst virtues because with it we can attain all good qualities. Shantideva confirms in the <em>Guide</em>: <em>"Just as a candle flame cannot move without wind, so the collections of wisdom and merit cannot grow without effort."</em><sup class="fn">[2]</sup>',
+
+  teaching:'To generate effort we need to overcome its main opponent: laziness. There are three types (Joyful Path, p. 561):<sup class="fn">[3]</sup>\n\n<strong>Laziness of procrastination:</strong> Thinking the time to practise is in the future — tomorrow, next year. <strong>Laziness of attraction to meaninglessness:</strong> Becoming engrossed in entertainment or busyness for its own sake — like moths fascinated by a flame that destroys them. <strong>Laziness of discouragement:</strong> Feeling that enlightenment is too difficult or that we are too imperfect to practise.\n\nThe <em>Bodhisattva Vow</em> specifies a secondary downfall: not trying to overcome laziness or attachment to sleep and worldly pleasures — since we have promised to attain Buddhahood for all beings, this requires great effort.<sup class="fn">[4]</sup>',
+
+  gesheQuoteType: 'single',
+  gesheQuote:'"It is far better to apply a small amount of effort consistently than to apply a huge amount of effort for only a few days. It is said that our effort should be like water in a wide river, gently flowing day and night, year after year. Foolish effort is like a waterfall caused by a sudden storm."',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 569',
+
+  types:[
+    '<strong>Armour-like effort</strong> — the determination to complete the entire path no matter how long it takes, protecting us from laziness as armour protects a soldier <sup class="fn">[5]</sup>',
+    '<strong>Effort of gathering virtuous Dharmas</strong> — the actual exertion of energy in any virtuous action of body, speech, or mind <sup class="fn">[5]</sup>',
+    '<strong>Effort of benefiting others</strong> — the actual exertion of effort to help living beings, especially in explaining Dharma and helping with material needs <sup class="fn">[5]</sup>'
+  ],
+
+  practice:'Geshe-la tells the story of Asanga, who went into retreat to gain a vision of Maitreya. After three years, discouraged, he left his cave — then came across a man stroking a huge iron block with a feather: "I have already made a mark. I am bound to do it as long as I keep applying effort." Asanga returned to his cave and eventually attained his vision.<sup class="fn">[6]</sup>\n\nThe mark is always being made, even when invisible to us. The four powers for increasing effort are: aspiration, steadfastness, joy, and relaxation.<sup class="fn">[5]</sup>',
+  practice_source:'Joyful Path of Good Fortune, pp. 561–571 · The Bodhisattva Vow · Guide to the Bodhisattva\'s Way of Life ch. 7',
+
+  antidote:'Against procrastination: meditate on death and impermanence — these bring the firm decision to practise right now. Against attraction to meaninglessness: contemplate the dangers of samsara — worldly entertainments are like a flame to a moth.<sup class="fn">[3]</sup> Against discouragement: remember that with consistent daily effort, even small, all good qualities increase day by day.\n\nShantideva\'s verse in the <em>Guide</em> confirms the three opponents: <em>"Its opponents are the laziness of indolence, the laziness of being attracted to non-virtuous actions, and the laziness of discouragement."</em><sup class="fn">[7]</sup>',
+  antidote_source:'Joyful Path of Good Fortune, pp. 561–569 · Guide to the Bodhisattva\'s Way of Life ch. 7 · The Bodhisattva Vow',
+
+  teaching_sources:["Joyful Path of Good Fortune pp. 561–571",'The Bodhisattva Vow','Guide to the Bodhisattva\'s Way of Life ch. 7','New Meditation Handbook'],
+
+  footnotes:[
+    {num:1, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "The Perfection of Effort" — §5626 (epub location; print page TBV†). Confirmed also in <em>Joyful Path</em> p. 561 ✓'},
+    {num:2, status:'tbv', text:'<em>Guide to the Bodhisattva\'s Way of Life</em>, ch. 7, v. 2 (part) — §3328 (epub location; print page TBV†)'},
+    {num:3, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 561 ✓ — confirmed also in <em>Guide</em> ch. 7'},
+    {num:4, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "Not trying to overcome laziness" (secondary downfall #22) — §1455 (epub location; print page TBV†)'},
+    {num:5, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 567–568 ✓'},
+    {num:6, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 571 ✓'},
+    {num:7, status:'tbv', text:'<em>Guide to the Bodhisattva\'s Way of Life</em>, ch. 7, v. 2 — §3335 (epub location; print page TBV†)'},
+  ],
+
+  robFlag:'(1) Emoji ⚡ interpretive. Geshe-la\'s confirmed metaphors: river (steady effort, p. 569) vs. waterfall (foolish). Consider 🌊 as more faithful to the teaching. (2) Shantideva verse on candle flame and effort (§3328) — please verify exact verse number in NKT edition. (3) River/waterfall quote at Joyful Path p. 569 — please confirm this is Geshe-la\'s direct statement rather than a citation of another source.',
+
+  quizPrompt:'Defined as a mind that delights in virtue — energetically applying oneself to non-virtue or neutral actions does not qualify. Maitreya declares it supreme amongst virtues. Shantideva says the collections of wisdom and merit cannot grow without it, just as a candle flame cannot move without wind. Its main opponent has three forms. Geshe-la says steady practice should be like water in a wide river — not like a waterfall from a sudden storm (p. 569). He uses the story of Asanga and the feather to illustrate consistent application over discouragement.'
+},
+
+// ── CONCENTRATION ────────────────────────────────────────────────────
+{
+  id:'concentration', name:'Concentration', sanskrit:'Dhyāna (Samten)',
+  emoji:'🕯️', tagline:'Single-pointedly placed on virtue — prevents distraction',
+  mnemonicLetter:'C', mnemonicWord:'Concentrated',
+  mnemonicDesc:'A candle flame in a windless room — steady, clear, illuminating what it rests upon',
+
+  definition:'The definition of the perfection of mental stabilization is <em>a mind whose nature is to be single-pointedly placed on a virtuous object and whose function is to prevent distraction.</em><sup class="fn">[1]</sup> Without the power of concentration our mind is weak, like a candle flame in the wind, unable to muster much strength in virtuous actions.<sup class="fn">[2]</sup>\n\nThe <em>Guide to the Bodhisattva\'s Way of Life</em> states: <em>"Realizing that delusions are thoroughly destroyed by superior seeing conjoined with tranquil abiding, I should first strive to attain tranquil abiding."</em><sup class="fn">[3]</sup>',
+
+  teaching:'Atisha said that just as a bird cannot fly without wings, so we cannot benefit others without clairvoyance — and clairvoyance comes from strong concentration.<sup class="fn">[2]</sup>\n\nThe <em>Bodhisattva Vow</em> specifies two secondary downfalls: neglecting to train in mental stabilization ("the attainment of tranquil abiding is essential if we wish to attain profound realizations"<sup class="fn">[4]</sup>), and becoming preoccupied with the taste of mental stabilization — the experience of bliss, peace, and suppleness. If we become attached to this and regard it as the ultimate result, we incur a downfall.<sup class="fn">[5]</sup>\n\nMental stabilization brings the mind and its object to mix — inducing spontaneous realizations of renunciation, bodhichitta, and the correct view of emptiness.',
+
+  gesheQuoteType: 'single',
+  gesheQuote:'"Without the power of concentration our mind is weak, like a candle flame in the wind, and we are unable to muster much strength of mind when we engage in virtuous actions."',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 574',
+
+  types:[
+    '<strong>Concentrations that produce the bliss of mental and physical suppleness</strong> — making the body light, eliminating mental disturbances; experiences along the path, not the final goal <sup class="fn">[6]</sup>',
+    '<strong>Concentrations that help realize renunciation, bodhichitta, and emptiness</strong> — inducing spontaneous realization of all stages of the path; the primary purpose of deep concentration in Sutra practice <sup class="fn">[6]</sup>',
+    '<strong>Concentrations that provide the means of benefiting others</strong> — including clairvoyance and miracle powers; as necessary as wings are for a bird <sup class="fn">[2]</sup>'
+  ],
+
+  practice:'During meditation we set the object and within moments the mind wanders. The crucial point Geshe-la teaches: the obstacle is not distraction itself — it is discouragement about distraction. Every time we notice we have wandered and gently return, we are training the mind.\n\nThe <em>Bodhisattva Vow</em> warns: becoming attached to the bliss and suppleness of concentration — mistaking pleasant meditative states for the final goal — is a secondary downfall.<sup class="fn">[5]</sup> Concentration is the means; realization of emptiness is the destination.',
+  practice_source:'Joyful Path of Good Fortune, pp. 571–580 · The Bodhisattva Vow · New Meditation Handbook',
+
+  antidote:'Two main obstacles arise in practice. <strong>Mental wandering</strong> (the mind leaving the object): apply mindfulness, notice the distraction, return gently without self-criticism. <strong>Mental dullness</strong> (remaining on the object but losing sharpness): slightly elevate the intensity of the object, or briefly recall something inspiring before returning.<sup class="fn">[7]</sup>\n\nTrain gradually in the nine mental abidings that lead to the perfect concentration of tranquil abiding.<sup class="fn">[7]</sup> The <em>Great Treasury of Merit</em> confirms: only by relying upon a Spiritual Guide who gives instructions based on personal experience can we progress through the nine mental abidings.',
+  antidote_source:'Joyful Path of Good Fortune, pp. 571–580 · The Bodhisattva Vow · Great Treasury of Merit',
+
+  teaching_sources:["Joyful Path of Good Fortune pp. 571–580",'The Bodhisattva Vow','Guide to the Bodhisattva\'s Way of Life ch. 8','New Meditation Handbook','Great Treasury of Merit'],
+
+  footnotes:[
+    {num:1, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "The Perfection of Mental Stabilization" — §5943 (epub location; print page TBV†). Confirmed also in <em>Joyful Path</em> pp. 571–572 ✓'},
+    {num:2, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 574–575 ✓'},
+    {num:3, status:'tbv', text:'<em>Guide to the Bodhisattva\'s Way of Life</em>, ch. 8, v. 4 — §3955 (epub location; print page TBV†)'},
+    {num:4, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "Neglecting to train in mental stabilization" (secondary downfall #24) — §1476 (epub location; print page TBV†)'},
+    {num:5, status:'tbv', text:'<em>The Bodhisattva Vow</em>, "Being preoccupied with the taste of mental stabilization" (secondary downfall #26) — §1509 (epub location; print page TBV†)'},
+    {num:6, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 572–574 ✓'},
+    {num:7, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 573 ✓'},
+  ],
+
+  robFlag:'(1) Emoji 🕯️ CONFIRMED — Geshe-la uses the candle flame directly at Joyful Path p. 574. The "windless room" framing is interpretive (text references the wind as the obstacle, not a room). (2) Guide ch. 8 v. 4 (§3955) on superior seeing and tranquil abiding — please verify exact verse number in NKT edition. (3) Bodhisattva Vow downfall numbers #24 and #26 — both marked TBV. Please verify page numbers against print edition.',
+
+  quizPrompt:'Defined as a mind single-pointedly placed on a virtuous object whose function is to prevent distraction. Geshe-la says without it our mind is like a candle flame in the wind (p. 574). Atisha says that, like wings for a bird, without the abilities it develops we cannot truly benefit others (p. 575). The Bodhisattva Vow warns against becoming attached to the bliss and peace it brings — mistaking that state for the final result. Its culmination in Sutra practice is called tranquil abiding, which the Guide says must be attained before superior seeing.'
+},
+
+// ── WISDOM ──────────────────────────────────────────────────────────
+{
+  id:'wisdom', name:'Wisdom', sanskrit:'Prajñā (Sherab)',
+  emoji:'💎', tagline:'Dispels doubt and confusion — understands its object thoroughly',
+  mnemonicLetter:'W', mnemonicWord:'Wisdom',
+  mnemonicDesc:'A lamp guiding a blind traveller — without it, the other five perfections cannot reach their destination',
+
+  definition:'The definition of the perfection of wisdom is <em>a virtuous mind that functions mainly to dispel doubt and confusion by understanding its object thoroughly.</em><sup class="fn">[1]</sup>\n\nIn the <em>Condensed Perfection of Wisdom Sutra</em>, Buddha teaches: "Just as a blind man cannot reach his destination unless he has a guide, the other five perfections cannot, without wisdom, take us to our destination of full enlightenment."<sup class="fn">[1]</sup> Geshe-la adds: "All good qualities and spiritual realizations come from wisdom."<sup class="fn">[2]</sup>',
+
+  teaching:'There are four important types of wisdom:<sup class="fn">[2]</sup> <strong>Profound wisdom</strong> understands subtle topics like emptiness with ease. <strong>Clear wisdom</strong> discerns its object precisely. <strong>Quick wisdom</strong> understands without need for further investigation. <strong>Great wisdom</strong> understands without need for explanation — with it, Dharma books themselves become our Spiritual Guide.\n\nWisdom can also be divided into wisdom arisen from listening, contemplation, and meditation — not three separate practices, but each supporting and deepening the next.<sup class="fn">[2]</sup>\n\nThe <em>New Heart of Wisdom</em> confirms that the perfection of wisdom — Great Mother Prajnaparamita — is the source from which all Buddhas are born. The <em>Mirror of Dharma</em> describes bodhichitta as an inner vehicle with six wheels, the six perfections — wisdom is the sixth and guiding wheel.<sup class="fn">[3]</sup>',
+
+  gesheQuoteType: 'pair',
+  gesheQuotePair:[
+    {
+      label:'Buddha, in the Condensed Perfection of Wisdom Sutra (cited in Joyful Path, p. 575):',
+      text:'"Just as a blind man cannot reach his destination unless he has a guide, the other five perfections cannot, without wisdom, take us to our destination of full enlightenment."'
+    },
+    {
+      label:'Geshe Kelsang Gyatso Rinpoche, Joyful Path of Good Fortune, p. 576:',
+      text:'"All good qualities and spiritual realizations come from wisdom."'
+    }
+  ],
+
+  types:[
+    '<strong>Profound wisdom</strong> — understands subtle topics such as emptiness with ease; the wisdom described in the Perfection of Wisdom Sutras <sup class="fn">[2]</sup>',
+    '<strong>Clear wisdom</strong> — discerns its object clearly and precisely; supports and deepens concentration <sup class="fn">[2]</sup>',
+    '<strong>Quick wisdom</strong> — understands without need for further investigation; arises through familiarity and practice <sup class="fn">[2]</sup>',
+    '<strong>Great wisdom</strong> — understands without need for explanation; with it, Dharma books become our Spiritual Guide <sup class="fn">[2]</sup>'
+  ],
+
+  practice:'Three ascending wisdoms developed in sequence: wisdom from listening (hearing correct instructions, reading Dharma books); wisdom from contemplation (reflecting until we gain personal conviction); wisdom from meditation (until understanding becomes direct experience). We increase all three continuously until enlightenment.<sup class="fn">[2]</sup>\n\nUsing these study tools is itself a small form of wisdom from listening. The <em>Mirror of Dharma</em> beautifully describes bodhichitta as an inner vehicle with six wheels — wisdom is the wheel that guides all the others to their destination.<sup class="fn">[3]</sup>',
+  practice_source:'Joyful Path of Good Fortune, pp. 575–578 · Mirror of Dharma · New Heart of Wisdom',
+
+  antidote:'The ultimate antidote to self-grasping ignorance — the root of all suffering. Ignorance and wisdom are direct opposites: ignorance grasps at inherent existence; wisdom perceives the lack of inherent existence. As wisdom grows stronger, ignorance grows weaker — they cannot coexist.<sup class="fn">[4]</sup>\n\n<em>New Eight Steps to Happiness</em> confirms: "The source of all delusions is a distorted awareness called self-grasping ignorance." Destroying its root through wisdom causes all other delusions to cease naturally, just as destroying the roots of a tree causes all its branches to die.<sup class="fn">[5]</sup>',
+  antidote_source:'Joyful Path of Good Fortune, pp. 575–578 · New Heart of Wisdom · Modern Buddhism · New Eight Steps to Happiness',
+
+  teaching_sources:["Joyful Path of Good Fortune pp. 575–578",'The New Heart of Wisdom','Mirror of Dharma','Universal Compassion','New Eight Steps to Happiness','Modern Buddhism (Vols 1–3)'],
+
+  footnotes:[
+    {num:1, status:'confirmed', text:'<em>Condensed Perfection of Wisdom Sutra</em>, cited in <em>Joyful Path of Good Fortune</em> p. 575 ✓'},
+    {num:2, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 575–577 ✓'},
+    {num:3, status:'tbv', text:'<em>Mirror of Dharma</em>, "Bodhichitta is an inner vehicle that possesses six wheels, the six perfections" — print page TBV†. Rob: please supply page number'},
+    {num:4, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 575–578 ✓'},
+    {num:5, status:'tbv', text:'<em>New Eight Steps to Happiness</em>, "The source of all delusions is self-grasping ignorance" — §1023 (epub location; print page TBV†)'},
+  ],
+
+  robFlag:'(1) Emoji 💎 interpretive. Geshe-la\'s confirmed metaphor is the blind man needing a guide (Buddha\'s words, Joyful Path p. 575). Consider 🦯 or 💡 to directly represent this. (2) Wisdom quote correctly split: Buddha\'s words (Joyful Path p. 575 ✓) and Geshe-la\'s statement (p. 576 ✓) — please verify whether the second is Geshe-la\'s direct statement or a citation. (3) Mirror of Dharma quote (six wheels) — Rob please supply print page number.',
+
+  quizPrompt:'Defined as a virtuous mind that functions mainly to dispel doubt and confusion by understanding its object thoroughly (Joyful Path, p. 575). Buddha says the other five perfections are like a blind man without a guide without it. It has four important types, the greatest of which makes Dharma books our Spiritual Guide. Three ascending kinds arise from listening, contemplation, and meditation (pp. 576–577). The Mirror of Dharma describes bodhichitta as a vehicle with six wheels — this is the sixth. It is the direct antidote to the root delusion that causes all samsaric rebirth.'
+}
+
+];
+
+
+
+// ── MNEMONIC ────────────────────────────────────────────────────────
+var MNEMONIC = 'Generous Monks Patiently Exert Concentrated Wisdom';
+var MNEMONIC_NOTE = 'First letter of each word = first letter of each perfection, in canonical order';
+
+// ── STATE ────────────────────────────────────────────────────────────
+var mode = 'study', cardIdx = 0, studyTab = 'teaching';
+var quizPool = [], quizIdx = 0, quizAnswered = false;
+var quizSelected = null, quizScore = 0, quizDone = false, currentChoices = [];
+
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function setMode(m){mode=m;if(m==='quiz')initQuiz();render();}
+function jumpTo(i){cardIdx=i;studyTab='teaching';render();}
+function setStudyTab(t){studyTab=t;render();}
+
+function initQuiz(){quizPool=shuffle(PERFECTIONS.slice());quizIdx=0;quizScore=0;quizAnswered=false;quizSelected=null;quizDone=false;currentChoices=buildChoices(quizPool[0].id);}
+function buildChoices(cid){return shuffle(PERFECTIONS.slice());}
+function handleAnswer(sid){if(quizAnswered)return;quizAnswered=true;quizSelected=sid;if(sid===quizPool[quizIdx].id)quizScore++;render();}
+function nextQuestion(){quizIdx++;if(quizIdx>=PERFECTIONS.length){quizDone=true;render();return;}quizAnswered=false;quizSelected=null;currentChoices=buildChoices(quizPool[quizIdx].id);render();}
+
+function renderNav(){
+  var modes=[['study','📖','Study'],['memory','💡','Memory'],['quiz','🎯','Quiz'],['sources','📚','Texts']];
+  var h='';modes.forEach(function(m){h+='<button class="nav-btn'+(mode===m[0]?' active':'')+'" onclick="setMode(\''+m[0]+'\')">'+m[1]+' '+m[2]+'</button>';});
+  document.getElementById('nav').innerHTML=h;
+}
+
+function renderPerfTabs(){
+  var h='<div class="perf-tabs">';
+  PERFECTIONS.forEach(function(p,i){
+    h+='<button class="perf-tab'+(i===cardIdx?' active':'')+'" onclick="jumpTo('+i+')">';
+    h+='<span class="perf-tab-emoji">'+p.emoji+'</span><span>'+p.name.split(' ')[0]+'</span></button>';
+  });
+  return h+'</div>';
+}
+
+function renderQuoteBlock(d){
+  if(d.gesheQuoteType==='single'){
+    return '<div class="geshe-quote"><p>'+d.gesheQuote+'</p>'+
+      '<cite>— Venerable Geshe Kelsang Gyatso Rinpoche · '+d.gesheQuoteSource+'</cite></div>';
+  }
+  if(d.gesheQuoteType==='multi'){
+    var lines=d.gesheQuoteLines.map(function(l,i){
+      var html='<span class="q-line">'+l+'</span>';
+      if(i<d.gesheQuoteLines.length-1) html+='<span class="q-separator">· · ·</span>';
+      return html;
+    }).join('');
+    return '<div class="geshe-quote-multi">'+lines+
+      '<cite>— Venerable Geshe Kelsang Gyatso Rinpoche · '+d.gesheQuoteSource+
+      (d.gesheQuoteNote ? ' <span style="color:var(--text-dim);font-style:italic"> ('+d.gesheQuoteNote+')</span>' : '')+
+      '</cite></div>';
+  }
+  if(d.gesheQuoteType==='pair'){
+    var blocks=d.gesheQuotePair.map(function(q){
+      return '<div class="q-block"><p class="q-source-label">'+q.label+'</p>'+
+        '<p>'+q.text+'</p></div>';
+    }).join('');
+    return '<div class="quote-pair">'+blocks+'</div>';
+  }
+  return '';
+}
+
+function renderSourceBlock(d){
+  var tags=d.teaching_sources.map(function(s){return '<span class="source-book-tag">'+s+'</span>';}).join('');
+  var fnHtml='';
+  if(d.footnotes && d.footnotes.length){
+    var items=d.footnotes.map(function(fn){
+      var icon = fn.status==='confirmed'
+        ? '<span class="fn-check">✓</span>'
+        : '<span class="fn-tbv">†</span>';
+      return '<div class="footnote-item"><span class="fn-num">['+fn.num+']</span>'+icon+'<span>'+fn.text+'</span></div>';
+    }).join('');
+    fnHtml='<div class="footnotes">'+
+      '<div class="footnotes-label">Citations</div>'+
+      items+
+      '<div class="fn-draft">† Requires verification against print edition. This is a working draft for scholarly review — page numbers marked TBV to be supplied by Rob or NKT editors.</div>'+
+      '</div>';
+  }
+  return '<div class="source-citation">'+
+    '<div class="source-citation-label">Sources</div>'+
+    '<div style="margin-bottom:8px">'+tags+'</div>'+
+    '</div>'+fnHtml;
+}
+
+function renderRobFlag(d){
+  return '<div class="rob-flag">'+
+    '<div class="rob-flag-label">🏷️ Rob — For Your Review</div>'+
+    '<div class="rob-flag-text">'+d.robFlag+'</div></div>';
+}
+
+function renderStudy(){
+  var d=PERFECTIONS[cardIdx];
+  var tabs=[['teaching','Teaching'],['practice','In Practice'],['antidote','Cultivating']];
+  var tabBar='<div class="tab-bar">'+tabs.map(function(t){
+    return '<button class="tab'+(studyTab===t[0]?' active':'')+'" onclick="setStudyTab(\''+t[0]+'\')">'+t[1]+'</button>';
+  }).join('')+'</div>';
+
+  var panel='';
+  if(studyTab==='teaching'){
+    var paras=d.teaching.split('\n\n').map(function(p){return '<p class="def-text">'+p.replace(/\n/g,' ')+'</p>';}).join('');
+    var typeItems=d.types.map(function(t){return '<li>'+t+'</li>';}).join('');
+    panel='<p class="section-head">Definition</p><p class="def-text">'+d.definition+'</p>'+
+      '<p class="section-head">Teaching</p>'+paras+
+      renderQuoteBlock(d)+
+      '<p class="section-head">Three Types</p><ul class="types-list">'+typeItems+'</ul>'+
+      renderSourceBlock(d)+renderRobFlag(d);
+
+  } else if(studyTab==='practice'){
+    panel='<p class="section-head">In Daily Life</p><p class="def-text">'+d.practice+'</p>'+
+      '<div class="source-citation"><div class="source-citation-label">Sources</div>'+
+      '<div class="source-citation-text">'+d.practice_source+'</div></div>'+renderRobFlag(d);
+
+  } else {
+    panel='<p class="section-head">How to Cultivate This Perfection</p><p class="def-text">'+d.antidote+'</p>'+
+      '<div class="antidote-block"><p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:6px">Primary Sources</p>'+
+      '<p style="font-size:14px;color:var(--text-dim);font-style:italic">'+d.antidote_source+'</p></div>'+
+      renderRobFlag(d);
+  }
+
+  return renderPerfTabs()+'<div class="card">'+
+    '<div class="card-header"><div class="card-emoji">'+d.emoji+'</div>'+
+    '<div class="card-name">'+d.name+'</div>'+
+    '<div class="card-sanskrit">'+d.sanskrit+'</div>'+
+    '<div class="card-tagline">'+d.tagline+'</div></div>'+
+    tabBar+'<div class="panel-content">'+panel+'</div></div>';
+}
+
+function renderMemory(){
+  var intro='<div class="memory-intro">'+
+    '<p class="memory-label">Memory Sentence</p>'+
+    '<p class="mnemonic-sentence">'+MNEMONIC+'</p>'+
+    '<p class="mnemonic-note">'+MNEMONIC_NOTE+'</p></div>';
+  var rows='<div class="memory-grid">';
+  PERFECTIONS.forEach(function(p){
+    rows+='<div class="memory-row"><div class="mem-letter">'+p.mnemonicLetter+'</div>'+
+      '<div class="mem-body"><div class="mem-line1">'+
+      '<span class="mem-word">'+p.mnemonicWord+'</span>'+
+      '<span class="mem-arrow">→</span>'+
+      '<span class="mem-name">'+p.name+'</span>'+
+      '<span class="mem-sanskrit">'+p.sanskrit+'</span></div>'+
+      '<div class="mem-desc">'+p.mnemonicDesc+'</div>'+
+      '<div class="mem-tagline">'+p.tagline+'</div>'+
+      '</div><div class="mem-emoji-wrap">'+p.emoji+'</div></div>';
+  });
+  rows+='</div>';
+  return intro+rows+
+    '<p style="font-size:14px;color:var(--text-dim);text-align:center;margin-top:18px;font-style:italic">'+
+    '"Bodhichitta is an inner vehicle that possesses six wheels, the six perfections." — Geshe Kelsang Gyatso Rinpoche, Mirror of Dharma</p>';
+}
+
+function renderQuiz(){
+  if(quizDone){
+    var pct=Math.round((quizScore/PERFECTIONS.length)*100);
+    var medal=quizScore===6?'🏆':quizScore>=4?'🌟':quizScore>=2?'🌱':'☸️';
+    var msgs=['All six perfections recognized! Geshe-la teaches that each perfection contains all the others — study of one deepens all.',
+      'Strong understanding. Continue studying the types and the antidotes for each perfection.',
+      'A good beginning. Study the definitions carefully — each one contains a complete meaning.',
+      'Keep studying. The quiz prompts draw directly from Geshe-la\'s own words and page references.'];
+    var mi=quizScore===6?0:quizScore>=4?1:quizScore>=2?2:3;
+    return '<div class="quiz-score"><div class="score-medal">'+medal+'</div>'+
+      '<div class="score-fraction">'+quizScore+' / '+PERFECTIONS.length+'</div>'+
+      '<div class="score-pct">'+pct+'% · All six perfections covered</div>'+
+      '<div class="score-msg">'+msgs[mi]+'</div>'+
+      '<button class="restart-btn" onclick="initQuiz();render()">Try Again ↺</button></div>';
+  }
+  var q=quizPool[quizIdx];
+  var choices='';
+  currentChoices.forEach(function(c){
+    var cls='quiz-choice';
+    if(quizAnswered){if(c.id===q.id)cls+=' correct';else if(c.id===quizSelected)cls+=' wrong';}
+    choices+='<button class="'+cls+'"'+(quizAnswered?' disabled':'')+
+      ' onclick="handleAnswer(\''+c.id+'\')">'+
+      '<span style="font-size:22px">'+c.emoji+'</span><span>'+c.name+'</span></button>';
+  });
+  var feedback='';
+  if(quizAnswered){
+    var isRight=quizSelected===q.id;
+    var wrongName='';
+    if(!isRight)currentChoices.forEach(function(c){if(c.id===quizSelected)wrongName=c.name;});
+    feedback='<div class="quiz-feedback '+(isRight?'correct':'wrong')+'">'+
+      (isRight?' ✓ Correct — '+q.name+'. '+q.tagline:'✗ '+wrongName+' was selected, but the answer is '+q.name+' — '+q.tagline)+
+      '</div><button class="quiz-next-btn" onclick="nextQuestion()">'+
+      (quizIdx<PERFECTIONS.length-1?'Next Question →':'See Results')+'</button>';
+  }
+  return '<div class="quiz-meta"><span class="quiz-q-num">Question '+(quizIdx+1)+' of '+PERFECTIONS.length+'</span>'+
+    '<span class="quiz-score-display">Score: <span>'+quizScore+'</span></span></div>'+
+    '<div class="quiz-prompt"><p style="font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);margin-bottom:12px;font-weight:bold">Which perfection is described?</p>'+
+    '<p class="quiz-q-text">'+q.quizPrompt+'</p></div>'+
+    '<div class="quiz-choices">'+choices+'</div>'+feedback;
+}
+
+function renderSources(){
+  var sources=[
+    {book:'Joyful Path of Good Fortune',role:'Primary source — all six perfections',
+     desc:'Geshe-la\'s complete Lamrim. The Six Perfections section runs pp. 538–578. All key definitions, metaphors, and quotes have been page-verified from the epub: Giving p. 538, insurance quote p. 539, Patience def. p. 551, blazing fire p. 553, Effort def. p. 561, river/waterfall p. 569, Asanga story p. 571, Concentration def. pp. 571–572, candle flame p. 574, Wisdom def. p. 575, four types of wisdom p. 576.',
+     perfs:['All six perfections']},
+    {book:'The Bodhisattva Vow',role:'Bodhisattva downfalls relating to all six perfections',
+     desc:'Specifies which root and secondary Bodhisattva downfalls correspond to each perfection. This epub contains no embedded page markers — all citations from this text are marked "p. TBV" (To Be Verified) and require checking against the print edition. Rob: please supply page numbers where cited.',
+     perfs:['All six — p. TBV throughout']},
+    {book:'Meaningful to Behold',role:'Commentary on Shantideva — patience and moral discipline',
+     desc:'Geshe-la\'s commentary on Guide to the Bodhisattva\'s Way of Life. Patience chapter begins p. 233. Rich teaching on patience (faults of anger, benefits of patience) and moral discipline. Confirms Shantideva\'s key quotes.',
+     perfs:['Moral Discipline','Patience']},
+    {book:'Guide to the Bodhisattva\'s Way of Life',role:'Shantideva\'s root text — verses on all six perfections',
+     desc:'Root verses on all six perfections. Ch. 5 covers moral discipline; ch. 6 patience; ch. 7 effort (three types of laziness); ch. 8 concentration (tranquil abiding). Shantideva\'s verse on anger confirmed here.',
+     perfs:['Moral Discipline','Patience','Effort','Concentration']},
+    {book:'How to Solve Our Human Problems',role:'Patience — anger in daily life',
+     desc:'Confirms: "Moral discipline is like a great earth that supports and nurtures the crops of spiritual realizations." Practical guidance on patience as the antidote to anger in everyday situations.',
+     perfs:['Moral Discipline','Patience']},
+    {book:'The New Heart of Wisdom',role:'Wisdom — the Perfection of Wisdom Sutras',
+     desc:'Commentary on the Heart Sutra. Explains Great Mother Prajnaparamita as the manifestation of the perfection of wisdom of all Buddhas. Extensive teaching on wisdom from listening, contemplation, and meditation.',
+     perfs:['Wisdom']},
+    {book:'Mirror of Dharma',role:'Bodhichitta as a vehicle with six wheels',
+     desc:'Source of the metaphor: "Bodhichitta is an inner vehicle that possesses six wheels, the six perfections." Used in the Memory mode footer. Rob: please supply page number for this quotation.',
+     perfs:['All six']},
+    {book:'How to Understand the Mind',role:'Giving — Condensed Perfection of Wisdom Sutra citation',
+     desc:'Cites: "Misers are reborn in the land of hungry spirits; and when reborn as human beings they experience poverty" — confirming the Condensed Perfection of Wisdom Sutra quote used in the Giving section.',
+     perfs:['Giving']},
+    {book:'New Meditation Handbook',role:'Six perfections as fulfilment of bodhichitta',
+     desc:'Confirms: "When motivated by bodhichitta, these practices are called the six perfections. By training in the six perfections, and especially in the perfections of concentration and wisdom, we will fulfil our bodhichitta wishes."',
+     perfs:['All six']},
+    {book:'Modern Buddhism (Vols 1–3)',role:'Wisdom — emptiness as the sixth perfection',
+     desc:'Confirms the six perfections are included within the three higher trainings. Geshe-la\'s clearest modern teaching on emptiness as the antidote to self-grasping ignorance.',
+     perfs:['Wisdom']},
+    {book:'New Eight Steps to Happiness',role:'Wisdom — self-grasping as root of all delusions',
+     desc:'Confirms: "The source of all delusions is a distorted awareness called self-grasping ignorance." Destroying its root through wisdom causes all other delusions to cease naturally.',
+     perfs:['Wisdom']},
+    {book:'Great Treasury of Merit',role:'Concentration — nine mental abidings and the Spiritual Guide',
+     desc:'Confirms: only by relying upon a Spiritual Guide who gives instructions based on experience can we progress through the nine mental abidings and eventually attain tranquil abiding.',
+     perfs:['Concentration']}
+  ];
+  var h='<div class="sources-intro">'+
+    'This tool draws exclusively from the published teachings of Venerable Geshe Kelsang Gyatso Rinpoche (Tharpa Publications, tharpa.com). '+
+    'Page numbers have been verified directly from epub page markers where available. Citations marked "p. TBV" require verification against the print edition — flagged for Rob throughout.'+
+    '</div>';
+  sources.forEach(function(s){
+    h+='<div class="source-card"><div class="source-book">'+s.book+'</div>'+
+      '<div class="source-role">'+s.role+'</div>'+
+      '<div class="source-desc">'+s.desc+'</div>'+
+      '<div class="source-perfections">'+s.perfs.map(function(p){return '<span class="source-perf-tag">'+p+'</span>';}).join('')+'</div></div>';
+  });
+  return h;
+}
+
+function render(){
+  renderNav();
+  var h='';
+  if(mode==='study')  h=renderStudy();
+  if(mode==='memory') h=renderMemory();
+  if(mode==='quiz')   h=renderQuiz();
+  if(mode==='sources')h=renderSources();
+  document.getElementById('main').innerHTML=h;
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',render);}else{render();}
+</script>
+</body>
+</html>
